@@ -1,0 +1,75 @@
+
+<app-header></app-header>
+<router-outlet></router-outlet>
+<!-- interpolation -->
+<h1 [style.textAlign]="hStyle" [ngClass]="styledClassess">{{title | uppercase |append:"content updated through append pipe" }}</h1>
+<img [src]=source alt="">
+
+<h1>Date:{{loginDate}}</h1>
+<!-- date using datePipe -->
+<h1>Date:{{loginDate |date:"long"}}</h1>
+
+<h2>Count:{{count}}</h2>
+<button [disabled]="!user.value" (click)="incrementByValue()">Increment</button>
+<br>
+<br>
+<input type="text" #user placeholder="enter user name" (keyup)="getName($event)">
+<h2 *ngIf="username" [ngClass]="styledClassess">Username:{{username}}</h2>
+
+<ul>
+    <li *ngFor="let name of nameArray">{{name}}</li>
+</ul>
+
+<p> Using Control Flow Statement</p>
+<p>Userstatus::@if (userStatus) {
+  Active    
+}@else {
+    Inactive
+}</p>
+
+<p> using control flow statment "For"</p>
+
+<ol>
+    @for (name of nameArray; track $index) {
+        <li>{{name}}</li>
+    }
+</ol>
+
+<input [(ngModel)]="designation" type="text" placeholder="enter employee designation">
+
+<h2>Designation:{{designation}}</h2>
+
+<div style="text-align: center;">
+    <h1>All-Post</h1>
+
+    <ul>
+        @for (post of allPost; track $index) {
+           <li>{{post.id}}</li> 
+           <li>{{post.title}}</li> 
+           <li>{{post.body}}</li> 
+        }
+    </ul>
+
+</div>
+
+<div>
+    <form style="text-align: center;" #employeeForm="ngForm" >
+<h1>Employee Details</h1>
+<input type="text" placeholder="employee name" name="empName" [(ngModel)]="empName" required pattern="[a-zA-Z]*">
+<br> <br>
+<input type="text" placeholder="employee age" name="empAge" [(ngModel)]="empAge" required pattern="[0-9]*">
+<br> <br> 
+<button [disabled]="employeeForm.invalid" (click)="handleSubmit()" style="background-color: green;color: aliceblue;">Submit</button>
+    </form>
+</div>
+
+<div>
+    <form style="text-align: center;" [formGroup]="loginForm" (ngSubmit)="login()">
+        <h2>Login Form</h2>
+        <input type="email" placeholder="enter email"  name="email" formControlName="email">
+        <br><br>
+        <input type="password" placeholder="enter password" name="password" formControlName="password">
+ <br><br>
+ <button type="submit" style="background-color: green;color: aliceblue;">Login</button>
+    </form>
+</div>
